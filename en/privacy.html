@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualmap Studio: Privacy</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root { color-scheme: light dark; --ink: #1c1c1e; --soft: #5b5b60; --line: #d9d9de; --paper: #fff; --link: #00697a }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f2f2f4; --soft: #a9a9b0; --line: #3a3a3e; --paper: #1b1b1d; --link: #4fd0e4 } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, system-ui, sans-serif }
+  main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 5rem }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem } h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem }
+  p, li { max-width: 65ch } .soft { color: var(--soft) } a { color: var(--link) }
+  nav { display: flex; gap: 1.25rem; padding-bottom: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line) }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem } .wide { overflow-x: auto }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line) }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Home</a> <a href="help.html">Help</a> <a href="privacy.html">Privacy</a> <a href="../privacidad.html" lang="es">Español</a></nav>
+<h1>Privacy</h1>
+<p class="soft">Visualmap Studio, by Diego Aguado. In effect since 27 December 2026.</p>
+<p><strong>We collect no data about you.</strong> The app has no accounts, ads or analytics, and we have no servers. Your routes, photos, projects and videos stay on your Mac.</p>
+<h2>What Leaves Your Mac</h2>
+<p>To draw the map, the app asks public services for pictures of the area. Like any website, each of them sees your IP address and which part of the map you ask for. That area can reveal where the route goes, although the file itself is never sent. Requests carry only the name and version of the app.</p>
+<div class="wide"><table>
+<tr><th>Who</th><th>What for</th><th>When</th></tr>
+<tr><td>Mapterhorn</td><td>Terrain and satellite</td><td>Always; satellite, with photo maps</td></tr>
+<tr><td>Mapzen, on Amazon Web Services</td><td>Terrain</td><td>If the one above fails</td></tr>
+<tr><td>OpenFreeMap</td><td>Buildings, water, roads and names</td><td>With photo maps, and when finding names</td></tr>
+<tr><td>Mapping agencies of Spain, France, Switzerland, the Netherlands, the United States, German states, South Tyrol and Trento</td><td>Aerial photos</td><td>If the route goes through or near them</td></tr>
+<tr><td>IGN of Spain; Meta and WRI, on Amazon Web Services</td><td>Tree heights</td><td>With forests</td></tr>
+<tr><td>Zenodo</td><td>Kind of forest</td><td>With forests</td></tr>
+<tr><td>3D Model Repository</td><td>Models of landmarks</td><td>With photo maps. The whole list is requested; then, only the models of those near the route</td></tr>
+<tr><td>Apple Weather</td><td>That day’s weather</td><td>Only if you ask for it. The date and the place, rounded to about 10 km, are sent</td></tr>
+<tr><td>OpenWeather</td><td>Weather of older days</td><td>Only if you ask for it and enter your own key. The key, the date and the place, rounded to about 10 km, are sent</td></tr>
+</table></div>
+<p>Those services have their own privacy rules, and some are outside the European Union.</p>
+<h2>What Is Kept on Your Mac</h2>
+<ul>
+<li>Your projects, in Movies. Place and camera data are removed from the photos and clips you add; the project notes where on the route they go.</li>
+<li>Downloaded maps. You can delete them in Settings, Maps.</li>
+<li>Your preferences and, if you use it, your OpenWeather key, in the macOS keychain.</li>
+<li>A log of errors without routes, places or names. It only leaves your Mac if you save it and send it to us.</li>
+</ul>
+<h2>Purchases</h2>
+<p>Apple takes the payment. We do not see your name, email or card; the app only checks with Apple whether the full version was bought. If you have turned it on in your Mac, Apple shows us crash and usage reports without saying whose they are.</p>
+<h2>If You Write to Us</h2>
+<p>We use your email only to answer you, and delete it when it is no longer needed. You can ask us to see, correct or delete it at <a href="mailto:hola@diegoam.es">hola@diegoam.es</a>, and complain to the <a href="https://www.aepd.es">Spanish Data Protection Agency</a>.</p>
+<h2>This website</h2>
+<p>It uses no cookies or statistics. It is hosted by GitHub, which logs visitors’ IP addresses for security.</p>
+<h2>Changes</h2>
+<p>If any of this changes, we will say so here, with its date.</p>
+</main>
+</body>
+</html>

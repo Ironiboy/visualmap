@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualmap Studio: privacidad</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root { color-scheme: light dark; --ink: #1c1c1e; --soft: #5b5b60; --line: #d9d9de; --paper: #fff; --link: #00697a }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f2f2f4; --soft: #a9a9b0; --line: #3a3a3e; --paper: #1b1b1d; --link: #4fd0e4 } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, system-ui, sans-serif }
+  main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 5rem }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem } h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem }
+  p, li { max-width: 65ch } .soft { color: var(--soft) } a { color: var(--link) }
+  nav { display: flex; gap: 1.25rem; padding-bottom: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line) }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem } .wide { overflow-x: auto }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line) }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Inicio</a> <a href="ayuda.html">Ayuda</a> <a href="privacidad.html">Privacidad</a> <a href="en/privacy.html" lang="en">English</a></nav>
+<h1>Privacidad</h1>
+<p class="soft">Visualmap Studio, de Diego Aguado. Vigente desde el 27 de diciembre de 2026.</p>
+<p><strong>No recogemos ningún dato tuyo.</strong> La app no tiene cuentas, anuncios ni estadísticas, y no tenemos servidores. Tus rutas, fotos, proyectos y vídeos se quedan en tu Mac.</p>
+<h2>Qué sale de tu Mac</h2>
+<p>Para dibujar el mapa, la app pide las imágenes de la zona a servicios públicos. Como cualquier página web, cada uno ve tu dirección IP y qué zona del mapa pides. Por esa zona se puede deducir por dónde pasa la ruta, aunque el archivo nunca se envía. Las peticiones solo se identifican con el nombre y la versión de la app.</p>
+<div class="wide"><table>
+<tr><th>Quién</th><th>Para qué</th><th>Cuándo</th></tr>
+<tr><td>Mapterhorn</td><td>Relieve y satélite</td><td>Siempre; el satélite, con mapas de foto</td></tr>
+<tr><td>Mapzen, en Amazon Web Services</td><td>Relieve</td><td>Si falla el anterior</td></tr>
+<tr><td>OpenFreeMap</td><td>Edificios, agua, caminos y nombres</td><td>Con mapas de foto y al buscar nombres</td></tr>
+<tr><td>Institutos cartográficos de España, Francia, Suiza, Países Bajos, Estados Unidos, los estados alemanes, Tirol del Sur y Trento</td><td>Fotos aéreas</td><td>Si la ruta pasa por allí o cerca</td></tr>
+<tr><td>IGN de España; Meta y WRI, en Amazon Web Services</td><td>Alturas de los árboles</td><td>Con bosques</td></tr>
+<tr><td>Zenodo</td><td>Tipo de bosque</td><td>Con bosques</td></tr>
+<tr><td>3D Model Repository</td><td>Modelos de monumentos</td><td>Con mapas de foto. La lista se pide entera; después, solo el modelo de los que haya cerca de la ruta</td></tr>
+<tr><td>Apple Weather</td><td>El tiempo de aquel día</td><td>Solo si lo pides. Se envía la fecha y el lugar redondeado a unos 10 km</td></tr>
+<tr><td>OpenWeather</td><td>El tiempo de días antiguos</td><td>Solo si lo pides y pones tu propia clave. Se envía la clave, la fecha y el lugar redondeado a unos 10 km</td></tr>
+</table></div>
+<p>Esos servicios tienen sus propias normas de privacidad, y algunos están fuera de la Unión Europea.</p>
+<h2>Qué se guarda en tu Mac</h2>
+<ul>
+<li>Tus proyectos, en Películas. A las fotos y clips que añades se les quitan el lugar y los datos de la cámara; el proyecto anota en qué punto de la ruta van.</li>
+<li>Los mapas descargados. Puedes borrarlos en Ajustes, Mapas.</li>
+<li>Tus preferencias y, si la usas, la clave de OpenWeather, en el llavero de macOS.</li>
+<li>Un registro de fallos sin rutas, lugares ni nombres. Solo sale de tu Mac si tú lo guardas y nos lo envías.</li>
+</ul>
+<h2>Compras</h2>
+<p>El pago lo hace Apple. No vemos tu nombre, tu correo ni tu tarjeta; la app solo comprueba con Apple si la versión completa está comprada. Si lo tienes activado en tu Mac, Apple nos muestra informes de fallos y de uso sin decir de quién son.</p>
+<h2>Si nos escribes</h2>
+<p>Usamos tu correo solo para responderte, y lo borramos cuando deja de hacer falta. Puedes pedirnos verlo, corregirlo o borrarlo en <a href="mailto:hola@diegoam.es">hola@diegoam.es</a>, y reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+<h2>Esta web</h2>
+<p>No usa cookies ni estadísticas. La aloja GitHub, que registra la dirección IP de quien la visita por seguridad.</p>
+<h2>Cambios</h2>
+<p>Si algo de esto cambia, lo diremos aquí con su fecha.</p>
+</main>
+</body>
+</html>
