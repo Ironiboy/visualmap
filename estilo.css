@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #10150f); --ink: light-dark(#14201a, #eef2ea); --soft: light-dark(#52605a, #a8b3a6);
+  --line: light-dark(#d5dcd3, #323b31); --field: #17331f; --on: #f1f5ec; --on-soft: #b4c6b2; --route: #ff5a26;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; overflow-x: clip }
+.wrap { max-width: 77.5rem; margin: 0 auto; padding-inline: max(5vw, 16px) }
+a { color: inherit; text-underline-offset: .2em }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--route); outline-offset: 3px }
+img, video { display: block; width: 100%; height: auto }
+h1, h2 { font-weight: 750; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2.25rem, 5.2vw, 3.6rem) } h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem) }
+h3 { font-size: 1.1rem; margin: 0 0 .25rem }
+p { margin: 0; max-width: 62ch; text-wrap: pretty }
+
+.top { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem }
+.top a { text-decoration: none; padding-block: .6rem } .top a:hover { text-decoration: underline }
+.top .name { font-weight: 700; margin-right: auto }
+
+.open { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem) }
+.open p { font-size: 1.15rem } .open .when { font-size: 1rem; color: var(--soft); margin-top: .75rem }
+
+.flight { background: var(--field); color: var(--on) }
+.flight .film { position: relative; max-width: 120rem; margin: 0 auto }
+.flight button { position: absolute; right: 1rem; top: 1rem; min-width: 44px; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 22px; font: inherit; font-size: .95rem; background: rgb(12 24 16 / .72); color: #fff; cursor: pointer }
+.profile { padding-block: 1.75rem 2.25rem }
+.profile svg { display: block; width: 100%; height: clamp(90px, 13vw, 170px); overflow: visible }
+.profile dl { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: 0 0 1rem; font-variant-numeric: tabular-nums }
+.profile dt { color: var(--on-soft); font-size: .95rem } .profile dd { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em }
+.profile dl div:first-child { margin-right: auto }
+
+section { padding-block: clamp(3.5rem, 8vw, 7rem) }
+.head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.5rem) }
+.head p { color: var(--soft) }
+
+.skies .stack { display: grid } .skies .stack img { grid-area: 1 / 1; opacity: 0; transition: opacity .5s } .skies .stack img.on { opacity: 1 }
+.pick { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: .75rem }
+.pick button { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--soft); font: inherit; font-size: 1.1rem; min-height: 44px; padding: .4rem 0; cursor: pointer }
+.pick button:hover { color: var(--ink) } .pick button[aria-pressed=true] { color: var(--ink); font-weight: 650; border-color: var(--route) }
+
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3rem; margin-top: 2rem } .three p { color: var(--soft) }
+.shapes { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 2rem clamp(2rem, 7vw, 7rem); align-items: center }
+.shapes h2 { margin-bottom: 1.25rem } .shapes p + p { margin-top: 1rem } .shapes p { color: var(--soft); font-size: 1.1rem }
+
+.price { background: var(--field); color: var(--on) }
+.price .head p { color: var(--on-soft) }
+table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid rgb(255 255 255 / .16); vertical-align: top }
+thead th { font-size: 1.15rem } tbody th { font-weight: 400; color: var(--on-soft); width: 34% }
+.price table + p { margin-top: 1.5rem; color: var(--on-soft) }
+
+footer { padding-block: 2.5rem 3.5rem; font-size: .95rem; color: var(--soft) }
+footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: 1rem; color: var(--ink) } footer nav a { padding-block: .6rem }
+
+@media (max-width: 760px) {
+  .open, .head, .shapes, .three { grid-template-columns: minmax(0, 1fr) } .shapes .tall { max-width: 19rem }
+  .top { gap: 1rem } .profile dd { font-size: 1.2rem } .profile dl { gap: .5rem 1.5rem } .profile dl div:first-child { width: 100% }
+  th, td { padding-right: .6rem; font-size: .95rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .skies .stack img { transition: none } }
