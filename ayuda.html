@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visualmap Studio: ayuda</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -20,7 +22,7 @@
 </head>
 <body>
 <main>
-<nav><a href="index.html">Inicio</a> <a href="ayuda.html">Ayuda</a> <a href="privacidad.html">Privacidad</a> <a href="en/help.html" lang="en">English</a></nav>
+<nav><a href="index.html">Inicio</a> <a href="ayuda.html">Ayuda</a> <a href="privacidad.html">Privacidad</a> <a href="legal.html">Aviso legal</a> <a href="en/help.html" lang="en">English</a></nav>
 <h1>Ayuda de Visualmap Studio</h1>
 <p class="soft">Convierte una ruta grabada en un vídeo 3D. Para Mac con chip de Apple y macOS 27.</p>
 <h2>Empezar</h2>
@@ -45,7 +47,8 @@
 <h3>¿Dónde están mis proyectos?</h3>
 <p>En la carpeta Películas, dentro de Visualmap. Se guardan solos.</p>
 <h2>Contacto</h2>
-<p>Escribe a <a href="mailto:hola@diegoam.es">hola@diegoam.es</a>. Si algo falla, ayuda mucho el informe del menú Ayuda, «Guardar informe para soporte…». No lleva rutas, lugares ni nombres, y puedes leerlo antes de enviarlo.</p>
+<p>Escribe a <a data-buzon="hola" data-en="diegoam.es">hola (arroba) diegoam.es</a>. Si algo falla, ayuda mucho el informe del menú Ayuda, «Guardar informe para soporte…». No lleva rutas, lugares ni nombres, y puedes leerlo antes de enviarlo.</p>
 </main>
+<script src="correo.js"></script>
 </body>
 </html>

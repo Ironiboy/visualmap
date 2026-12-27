@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visualmap Studio: privacidad</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -20,7 +22,7 @@
 </head>
 <body>
 <main>
-<nav><a href="index.html">Inicio</a> <a href="ayuda.html">Ayuda</a> <a href="privacidad.html">Privacidad</a> <a href="en/privacy.html" lang="en">English</a></nav>
+<nav><a href="index.html">Inicio</a> <a href="ayuda.html">Ayuda</a> <a href="privacidad.html">Privacidad</a> <a href="legal.html">Aviso legal</a> <a href="en/privacy.html" lang="en">English</a></nav>
 <h1>Privacidad</h1>
 <p class="soft">Visualmap Studio, de Diego Aguado. Vigente desde el 27 de diciembre de 2026.</p>
 <p><strong>No recogemos ningún dato tuyo.</strong> La app no tiene cuentas, anuncios ni estadísticas, y no tenemos servidores. Tus rutas, fotos, proyectos y vídeos se quedan en tu Mac.</p>
@@ -49,11 +51,13 @@
 <h2>Compras</h2>
 <p>El pago lo hace Apple. No vemos tu nombre, tu correo ni tu tarjeta; la app solo comprueba con Apple si la versión completa está comprada. Si lo tienes activado en tu Mac, Apple nos muestra informes de fallos y de uso sin decir de quién son.</p>
 <h2>Si nos escribes</h2>
-<p>Usamos tu correo solo para responderte, y lo borramos cuando deja de hacer falta. Puedes pedirnos verlo, corregirlo o borrarlo en <a href="mailto:hola@diegoam.es">hola@diegoam.es</a>, y reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+<p>El responsable es Diego Aguado. Al escribirnos nos das tu dirección y lo que cuentes, que llegan a un buzón de iCloud, de Apple. Lo tratamos porque hace falta para atender lo que pides, y no se lo damos a nadie más.</p>
+<p>Usamos tu correo solo para responderte, y lo borramos cuando deja de hacer falta. Puedes pedirnos verlo, corregirlo o borrarlo en <a data-buzon="hola" data-en="diegoam.es">hola (arroba) diegoam.es</a>, y reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
 <h2>Esta web</h2>
 <p>No usa cookies ni estadísticas. La aloja GitHub, que registra la dirección IP de quien la visita por seguridad.</p>
 <h2>Cambios</h2>
 <p>Si algo de esto cambia, lo diremos aquí con su fecha.</p>
 </main>
+<script src="correo.js"></script>
 </body>
 </html>
