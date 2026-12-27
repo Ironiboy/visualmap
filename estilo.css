@@ -17,8 +17,8 @@ button { font: inherit; cursor: pointer }
 
 .top { display: flex; align-items: center; gap: 1.6rem; padding-block: 1rem }
 .top a { text-decoration: none; padding-block: .6rem } .top a:hover { text-decoration: underline }
-.top .name { display: flex; align-items: center; gap: .7rem; font-weight: 720; margin-right: auto; letter-spacing: -.01em }
-.top img { width: 36px; height: 36px }
+.top .name { display: flex; align-items: center; gap: .8rem; font-size: clamp(1.2rem, 2.1vw, 1.6rem); font-weight: 850; margin-right: auto; letter-spacing: -.03em; line-height: 1.1 }
+.top img { width: clamp(46px, 5vw, 64px); height: auto }
 
 /* The film fills the first screen; its map credits, at the bottom left, stay in sight. */
 .hero { position: relative }
@@ -28,7 +28,7 @@ button { font: inherit; cursor: pointer }
 .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(168deg, rgb(9 16 11 / .86), rgb(9 16 11 / .5) 38%, rgb(9 16 11 / 0) 66%); pointer-events: none }
 .say { position: absolute; z-index: 1; inset: clamp(6rem, 12vh, 9rem) 0 auto }
 .say h1 { max-width: 13ch } .say p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 34rem; margin-top: 1.4rem }
-.say .when { display: inline-block; margin-top: 1.6rem; padding: .7rem 1.25rem; border-radius: 99px; background: var(--ink); color: #0d130e; font-size: 1rem; font-weight: 650 }
+.when { display: inline-block; margin-top: 1.6rem; padding: .7rem 1.25rem; border-radius: 99px; background: var(--ink); color: #0d130e; font-size: 1rem; font-weight: 650 }
 .film button { position: absolute; z-index: 2; right: max(4.5vw, 18px); bottom: 1.4rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 22px; font-size: .95rem; background: rgb(12 24 16 / .72); color: #fff }
 .film button:hover { background: rgb(12 24 16 / .9) }
 .profile { background: var(--field) } .profile .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 3.5rem; align-items: center; padding-block: 1.4rem }
@@ -63,6 +63,8 @@ section { padding-block: clamp(4rem, 9vw, 8.5rem) } section + section:not(.price
 table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: .95rem 1.25rem .95rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
 .price thead th { font-size: 1.5rem; letter-spacing: -.02em } .price tbody th { font-weight: 400; color: var(--soft); width: 30% } .price td:last-child { font-weight: 600 }
 .price table + p { margin-top: 1.75rem; color: var(--soft) }
+
+.end { text-align: center } .end img { width: clamp(9rem, 17vw, 15rem); margin: 0 auto 1.5rem } .end p { max-width: none } .end .big { font-size: clamp(2.5rem, 8.4vw, 7.5rem); font-weight: 850; letter-spacing: -.045em; line-height: 1 }
 
 footer { padding-block: 3rem 4rem; font-size: .95rem; color: var(--soft) } footer p { max-width: 95ch }
 footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.6rem; margin-bottom: 1.25rem; color: var(--ink) } footer nav a { padding-block: .6rem }
