@@ -5,12 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d130e">
 <title>Visualmap Studio: tus rutas en vídeo 3D</title>
 <link rel="canonical" href="https://visualmap.diegoam.es/">
 <link rel="alternate" hreflang="es" href="https://visualmap.diegoam.es/">
 <link rel="alternate" hreflang="en" href="https://visualmap.diegoam.es/en/">
 <link rel="alternate" hreflang="x-default" href="https://visualmap.diegoam.es/en/">
 <meta name="description" content="Convierte el GPX de tu ruta en un vídeo 3D en tu Mac, con relieve real, fotos aéreas y una cámara que vuela contigo.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/estilo.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Visualmap Studio">
 <meta property="og:locale" content="es_ES">
@@ -22,31 +26,44 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Una ruta en naranja sobre montañas y lagos en 3D al atardecer">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
-<header class="wrap top"><a class="name" href="/">Visualmap Studio</a><a href="/ayuda">Ayuda</a><a href="/en/" lang="en">English</a></header>
 <main>
-<div class="wrap open"><h1>Vuelve a recorrer tu ruta desde el aire</h1><div><p>Arrastra el archivo de tu reloj o de tu GPS y sal con un vídeo 3D del camino que hiciste. Todo se hace en tu Mac.</p><p class="when">Próximamente en la Mac App Store.</p></div></div>
-<div class="flight">
-<div class="film"><video src="media/portada.mp4" poster="media/portada.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="Vuelo sobre la ruta de ejemplo, hecho con Visualmap Studio"></video><button type="button" data-play="Reproducir" data-pause="Pausar">Reproducir</button></div>
-<div class="wrap profile"><dl><div><dt>Ruta de ejemplo</dt><dd>Lagos de Covadonga</dd></div><div><dt>Distancia</dt><dd data-now>0 km</dd></div><div><dt>Altitud</dt><dd data-now>0 m</dd></div></dl><svg role="img" aria-label="Perfil de altitud de la ruta de ejemplo, de 6,3 km"></svg></div>
-</div>
-<section class="skies"><div class="wrap">
-<div class="head"><h2>El mismo sitio, con el cielo que quieras</h2><p>La luz sale de la posición real del sol en ese lugar y esa fecha. La niebla baja a los valles y la nieve cuaja por alturas.</p></div>
-<div class="stack"><img src="media/sol.jpg" width="1920" height="1080" alt="La ruta a pleno sol" class="on"><img src="media/atardecer.jpg" width="1920" height="1080" alt="La misma vista al atardecer" aria-hidden="true" loading="lazy"><img src="media/niebla.jpg" width="1920" height="1080" alt="La misma vista con niebla en los valles" aria-hidden="true" loading="lazy"><img src="media/nieve.jpg" width="1920" height="1080" alt="La misma vista nevada" aria-hidden="true" loading="lazy"></div>
-<div class="pick"><button type="button" aria-pressed="true">Sol</button><button type="button" aria-pressed="false">Atardecer</button><button type="button" aria-pressed="false">Niebla</button><button type="button" aria-pressed="false">Nieve</button></div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
-<div class="head"><h2>Se edita como un vídeo</h2><p>La línea de tiempo tiene cuchilla, imán y fundidos. Empieza con una plantilla y cambia lo que quieras.</p></div>
-<img src="media/editor.jpg" width="2000" height="1250" alt="Ventana de Visualmap Studio con la imagen 3D, los ajustes de la escena y la línea de tiempo" loading="lazy">
+<div class="hero"><header class="wrap top"><a class="name" href="/"><img src="icono-pequeno.png" width="72" height="72" alt="">Visualmap Studio</a><a href="/ayuda">Ayuda</a><a href="/en/" lang="en">English</a></header>
+<div class="film"><video src="media/portada.mp4" poster="media/portada.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="Vuelo sobre la ruta de ejemplo, hecho con Visualmap Studio"></video>
+<div class="wrap say"><h1>Vuelve a recorrer tu ruta desde el aire</h1><p>Arrastra el archivo de tu reloj o de tu GPS y sal con un vídeo 3D del camino que hiciste. Todo se hace en tu Mac.</p><p class="when">Próximamente en la Mac App Store</p></div>
+<button type="button" data-play="Reproducir" data-pause="Pausar">Reproducir</button></div>
+<div class="profile"><div class="wrap"><dl><div><dt>Ruta de ejemplo</dt><dd>Lagos de Covadonga</dd></div><div><dt>Distancia</dt><dd data-now>0 km</dd></div><div><dt>Altitud</dt><dd data-now>0 m</dd></div></dl><svg role="img" aria-label="Perfil de altitud de la ruta de ejemplo, de 6,3 km"></svg></div></div></div>
+<section><div class="wrap">
+<div class="head"><h2>De una lista de puntos a una película</h2><p>Un GPX solo guarda dónde estabas y a qué altura. La app pone el paisaje, la luz y la cámara.</p></div>
+<div class="steps">
+<div><div class="see raw" aria-hidden="true">&lt;trkpt lat="43.276218" lon="-4.979485"&gt;
+  &lt;ele&gt;<b>1119.9</b>&lt;/ele&gt;
+&lt;trkpt lat="43.276292" lon="-4.979421"&gt;
+  &lt;ele&gt;<b>1120.2</b>&lt;/ele&gt;
+&lt;trkpt lat="43.276383" lon="-4.979343"&gt;
+  &lt;ele&gt;<b>1120.7</b>&lt;/ele&gt;
+&lt;trkpt lat="43.276457" lon="-4.979259"&gt;
+  &lt;ele&gt;<b>1121.4</b>&lt;/ele&gt;
+&lt;trkpt lat="43.276444" lon="-4.979149"&gt;
+  &lt;ele&gt;<b>1122.2</b>&lt;/ele&gt;</div><h3>Arrastra tu ruta</h3><p>GPX, FIT, TCX, KML o KMZ: lo que dan Garmin, Strava, Wikiloc o Komoot.</p></div>
+<div><div class="see four"><img src="media/plantilla-documental.jpg" width="960" height="540" alt="Plantilla Documental" loading="lazy"><img src="media/plantilla-deportivo.jpg" width="960" height="540" alt="Plantilla Deportivo" loading="lazy"><img src="media/plantilla-desolasol.jpg" width="960" height="540" alt="Plantilla De sol a sol" loading="lazy"><img src="media/plantilla-condatos.jpg" width="960" height="540" alt="Plantilla Con datos" loading="lazy"></div><h3>Elige una plantilla</h3><p>Te deja un vídeo hecho, con su cámara y sus datos. Cambia lo que quieras.</p></div>
+<div><div class="see out"><img src="media/atardecer.jpg" width="1920" height="1080" alt="Fotograma horizontal al atardecer" loading="lazy"><img src="media/vertical.jpg" width="720" height="1280" alt="El mismo vídeo en vertical" loading="lazy"></div><h3>Exporta</h3><p>En horizontal, vertical, cuadrado o 4:5, hasta en 4K.</p></div>
+</div></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="head"><h2>Funciona allí donde hayas estado</h2><p>Hay relieve de todo el mundo. En Estados Unidos, España, Francia, Suiza, Países Bajos y buena parte de Alemania, además, fotos aéreas nítidas. En el resto, satélite.</p></div></div>
+<div class="places"><figure><img src="media/marin.jpg" width="1920" height="1080" alt="La ruta por las colinas junto al puente Golden Gate" loading="lazy"><figcaption><b>Golden Gate</b>San Francisco, desde los miradores</figcaption></figure><figure><img src="media/canon.jpg" width="1500" height="844" alt="Una ruta en naranja baja por las paredes del Gran Cañón al atardecer" loading="lazy"><figcaption><b>Gran Cañón</b>Arizona, al atardecer</figcaption></figure><figure><img src="media/hawai.jpg" width="1500" height="844" alt="La ruta sube por una cresta verde sobre un valle de paredes verticales" loading="lazy"><figcaption><b>Nā Pali</b>Hawái, a mediodía</figcaption></figure><figure><img src="media/zion.jpg" width="1500" height="844" alt="La ruta cruza paredes de roca iluminadas por el sol bajo" loading="lazy"><figcaption><b>Zion</b>Utah, con la última luz</figcaption></figure><figure><img src="media/nuevayork.jpg" width="1500" height="844" alt="La ruta entra en Central Park con los edificios de Manhattan detrás" loading="lazy"><figcaption><b>Nueva York</b>Central Park, entre edificios</figcaption></figure><figure><img src="media/lofoten.jpg" width="1500" height="844" alt="La ruta por una pradera junto a un mar turquesa, con montañas al fondo" loading="lazy"><figcaption><b>Lofoten</b>Noruega, entre islas</figcaption></figure></div></section>
+<section style="padding-top:0;padding-bottom:0;height:clamp(4rem,9vw,8.5rem)" aria-hidden="true"></section>
+<section class="skies"><div class="stack"><img src="media/sol.jpg" width="1920" height="1080" alt="La ruta a pleno sol" class="on" loading="lazy"><img src="media/atardecer.jpg" width="1920" height="1080" alt="La misma vista al atardecer" aria-hidden="true" loading="lazy"><img src="media/niebla.jpg" width="1920" height="1080" alt="La misma vista con niebla en los valles" aria-hidden="true" loading="lazy"><img src="media/nieve.jpg" width="1920" height="1080" alt="La misma vista nevada" aria-hidden="true" loading="lazy"></div>
+<div class="over"><div class="wrap"><div class="head"><h2>El mismo sitio, con el cielo que quieras</h2><p>La luz sale de la posición real del sol en ese lugar y esa fecha. La niebla baja a los valles y la nieve cuaja por alturas.</p></div><div class="pick"><button type="button" aria-pressed="true">Sol</button><button type="button" aria-pressed="false">Atardecer</button><button type="button" aria-pressed="false">Niebla</button><button type="button" aria-pressed="false">Nieve</button></div></div></div></section>
+<section style="padding-top:clamp(4rem,9vw,8.5rem)"><div class="wrap">
+<div class="head"><h2>Se edita como un vídeo</h2><p>Línea de tiempo con cuchilla, imán y fundidos. Lo que ves es exactamente lo que se exporta.</p></div>
+<img src="media/editor.jpg" width="2000" height="1250" alt="Ventana de Visualmap Studio con la imagen 3D, los planos de cámara y la línea de tiempo" loading="lazy">
 <div class="three"><div><h3>Ruta</h3><p>Une varios recorridos, recórtalos, cambia su velocidad y haz pausas.</p></div><div><h3>Cámara</h3><p>Elige cómo vuela en cada momento, o encuadra tú arrastrando la imagen.</p></div><div><h3>Textos y datos</h3><p>Títulos, fotos en el punto donde las hiciste, nombres de montes, altitud, velocidad y desnivel.</p></div></div>
 </div></section>
-<section style="padding-top:0"><div class="wrap shapes">
+<section><div class="wrap"><div class="head"><h2>Tus datos y tu mapa, a tu manera</h2><p>Altímetro, velocidad, brújula, perfiles, mapa de la ruta y más, con varios estilos. Y mapas dibujados si no quieres fotos.</p></div><div class="data"><img src="media/dato-altimetro.jpg" width="480" height="270" alt="Altímetro sobre la imagen" loading="lazy"><img src="media/dato-mapadelaruta.jpg" width="480" height="270" alt="Mapa pequeño de la ruta" loading="lazy"><img src="media/dato-anillodedistancia.jpg" width="480" height="270" alt="Anillo con la distancia recorrida" loading="lazy"><img src="media/dato-reloj.jpg" width="480" height="270" alt="Reloj con la hora de la ruta" loading="lazy"><img src="media/estilo-nocheneon.jpg" width="480" height="270" alt="Mapa oscuro con curvas de nivel de neón" loading="lazy"><img src="media/estilo-mapatopografico.jpg" width="480" height="270" alt="Mapa topográfico" loading="lazy"><img src="media/estilo-terracota.jpg" width="480" height="270" alt="Maqueta de color terracota" loading="lazy"><img src="media/estilo-invierno.jpg" width="480" height="270" alt="Maqueta nevada" loading="lazy"></div></div></section>
+<section><div class="wrap shapes">
 <video class="tall" src="media/vertical.mp4" poster="media/vertical.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="Vídeo vertical de la ruta de ejemplo"></video>
-<div><h2>Para la tele y para el móvil</h2><p>Horizontal, vertical, cuadrado o 4:5. Los textos y los datos se recolocan solos.</p><p>Abre GPX, FIT, TCX, KML y KMZ, que son los que dan Garmin, Strava, Wikiloc o Komoot.</p><p>El archivo de tu ruta se queda en tu Mac. A los servicios de mapas solo se les pide la zona, y no hay cuentas, anuncios ni estadísticas.</p></div>
+<div><h2>Para la tele y para el móvil</h2><p>Al cambiar de formato, los textos y los datos se recolocan solos.</p><p>El archivo de tu ruta se queda en tu Mac. A los servicios de mapas solo se les pide la zona, y no hay cuentas, anuncios ni estadísticas.</p></div>
 </div></section>
 <section class="price"><div class="wrap">
 <div class="head"><h2>Gratis para editar, un solo pago para todo</h2><p>Sin suscripción. Prueba también lo de pago en tu vídeo antes de decidir.</p></div>
@@ -54,8 +71,8 @@
 <p>Necesita un Mac con chip de Apple y macOS 27, y conexión para descargar los mapas la primera vez.</p>
 </div></section>
 </main>
-<footer class="wrap"><nav><a href="/ayuda">Ayuda</a><a href="/privacidad">Privacidad</a><a href="/legal">Aviso legal</a><a href="/en/" lang="en">English</a></nav>
-<p>Las imágenes de esta página están hechas con la app. Mapas: © IGN (Obra derivada de datos CC-BY 4.0 scne.es) · Contains modified Copernicus Sentinel data · © Mapterhorn · © OpenStreetMap (ODbL) · © OpenMapTiles · Copernicus Land Cover (CC BY 4.0) · Meta y WRI, © Vantor (CC BY 4.0).</p></footer>
+<footer class="wrap"><nav><a href="/">Visualmap Studio</a><a href="/ayuda">Ayuda</a><a href="/privacidad">Privacidad</a><a href="/legal">Aviso legal</a><a href="/en/" lang="en">English</a></nav>
+<p>Las imágenes de esta web están hechas con la app, sobre rutas de ejemplo. Mapas: © IGN (Obra derivada de datos CC-BY 4.0 scne.es) · USGS The National Map · Contains modified Copernicus Sentinel data · © Mapterhorn · © OpenStreetMap (ODbL) · © OpenMapTiles · Copernicus Land Cover (CC BY 4.0) · Meta y WRI, © Vantor (CC BY 4.0).</p></footer>
 <script type="application/json" id="ruta">{"duracion":23,"subida":329.29807401835956,"largo":6269.09228515625,"paso":[[0,0,1120.3],[0.19,7.9,1120.5],[0.38,31.3,1121.7],[0.57,68.3,1124.7],[0.77,116.6,1130.1],[0.96,173.1,1136.3],[1.15,228.1,1142.5],[1.34,279.5,1147.6],[1.53,328.4,1152.8],[1.73,375.7,1159.0],[1.92,422.0,1163.3],[2.11,467.8,1163.8],[2.3,514.0,1161.2],[2.49,561.0,1156.5],[2.68,609.5,1150.6],[2.88,660.3,1142.8],[3.07,714.2,1134.1],[3.26,772.2,1127.2],[3.45,835.2,1120.8],[3.64,904.0,1118.0],[3.83,978.0,1114.4],[4.03,1054.8,1116.3],[4.22,1130.9,1124.5],[4.41,1202.8,1132.6],[4.6,1269.0,1138.5],[4.79,1329.8,1143.7],[4.98,1385.9,1147.6],[5.17,1438.4,1152.3],[5.37,1488.1,1156.0],[5.56,1535.8,1157.1],[5.75,1582.4,1158.7],[5.94,1628.3,1161.2],[6.13,1674.3,1156.9],[6.33,1720.9,1148.0],[6.52,1768.8,1139.5],[6.71,1818.7,1130.6],[6.9,1871.5,1121.9],[7.09,1928.3,1115.0],[7.28,1990.6,1112.6],[7.47,2060.0,1113.9],[7.67,2138.4,1113.0],[7.86,2227.6,1111.2],[8.05,2327.5,1120.4],[8.24,2435.5,1142.1],[8.43,2546.7,1147.8],[8.62,2655.1,1147.3],[8.82,2755.5,1133.6],[9.01,2845.4,1131.6],[9.2,2924.5,1148.6],[9.39,2994.3,1167.4],[9.58,3057.1,1180.0],[9.78,3114.1,1190.1],[9.97,3167.1,1195.1],[10.16,3217.2,1203.7],[10.35,3265.2,1214.0],[10.54,3311.8,1223.2],[10.73,3357.7,1227.8],[10.93,3403.6,1222.7],[11.12,3450.0,1211.3],[11.31,3497.6,1203.9],[11.5,3547.0,1198.3],[11.69,3598.9,1188.9],[11.88,3654.0,1174.0],[12.07,3713.3,1155.0],[12.27,3777.1,1131.6],[12.46,3845.1,1104.3],[12.65,3915.7,1084.6],[12.84,3986.2,1078.1],[13.03,4053.9,1077.0],[13.22,4117.3,1077.2],[13.42,4176.2,1082.1],[13.61,4231.1,1087.4],[13.8,4282.7,1091.8],[13.99,4331.9,1096.7],[14.18,4379.3,1102.3],[14.38,4425.7,1107.8],[14.57,4471.6,1109.8],[14.76,4517.5,1106.9],[14.95,4564.3,1102.7],[15.14,4612.4,1098.4],[15.33,4662.7,1094.2],[15.53,4716.0,1089.6],[15.72,4773.5,1084.7],[15.91,4836.7,1079.7],[16.1,4907.3,1075.8],[16.29,4987.2,1072.3],[16.48,5078.1,1070.2],[16.68,5179.5,1060.3],[16.87,5288.8,1048.5],[17.06,5401.1,1039.6],[17.25,5510.9,1037.4],[17.44,5613.0,1041.1],[17.63,5704.5,1059.4],[17.82,5785.2,1077.2],[18.02,5856.5,1085.7],[18.21,5920.1,1095.0],[18.4,5978.0,1102.2],[18.59,6031.6,1107.9],[18.78,6082.0,1112.8],[18.98,6130.3,1117.1],[19.17,6176.5,1119.3],[19.36,6214.3,1120.1],[19.55,6242.1,1120.2],[19.74,6260.2,1120.1],[19.93,6268.5,1120.0],[20.12,6269.1,1120.0],[20.32,6269.1,1120.0],[20.51,6269.1,1120.0],[20.7,6269.1,1120.0],[20.89,6269.1,1120.0],[21.08,6269.1,1120.0],[21.27,6269.1,1120.0],[21.47,6269.1,1120.0],[21.66,6269.1,1120.0],[21.85,6269.1,1120.0],[22.04,6269.1,1120.0],[22.23,6269.1,1120.0],[22.43,6269.1,1120.0],[22.62,6269.1,1120.0],[22.81,6269.1,1120.0],[23,6269.1,1120.0]]}</script>
 <script src="web.js"></script>
 </body>

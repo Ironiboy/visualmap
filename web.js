@@ -2,6 +2,9 @@
   // An old link may still carry the name of the file.
   if (/\.html$/.test(location.pathname) && location.hostname.endsWith('.es')) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.hash)
 
+  // Whoever does not read Spanish goes to the English page, unless they come from it.
+  if (location.pathname === '/' && !location.hash && !navigator.languages.some(l => /^(es|ca|gl|eu)\b/.test(l)) && !document.referrer.startsWith(location.origin)) location.replace('/en/')
+
   // The sky that is chosen.
   const skies = document.querySelectorAll('.stack img'), picks = document.querySelectorAll('.pick button')
   picks.forEach((b, n) => b.addEventListener('click', () => {
@@ -20,7 +23,7 @@
     const w = svg.clientWidth, h = svg.clientHeight, x = d => d / far * w, y = e => h - 6 - (e - low) / (high - low) * (h - 16)
     const line = 'M' + rows.map(r => `${x(r[1]).toFixed(1)} ${y(r[2]).toFixed(1)}`).join('L')
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
-    svg.innerHTML = `<clipPath id="hecho"><rect height="${h + 20}" y="-10"/></clipPath><path d="${line}" fill="none" stroke="#5f7d64" stroke-width="3" stroke-linejoin="round"/>
+    svg.innerHTML = `<clipPath id="hecho"><rect height="${h + 20}" y="-10"/></clipPath><path d="${line}" fill="none" stroke="#6f9176" stroke-width="3" stroke-linejoin="round"/>
       <g clip-path="url(#hecho)"><path d="${line}L${w} ${h}L0 ${h}Z" fill="#ff5a26" opacity=".22"/><path d="${line}" fill="none" stroke="#ff5a26" stroke-width="4" stroke-linejoin="round"/></g><circle r="7" fill="#fff" stroke="#ff5a26" stroke-width="4"/>`
     const done = svg.querySelector('rect'), dot = svg.querySelector('circle')
     place = t => {

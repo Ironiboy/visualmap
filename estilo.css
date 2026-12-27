@@ -1,61 +1,86 @@
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#ffffff, #10150f); --ink: light-dark(#14201a, #eef2ea); --soft: light-dark(#52605a, #a8b3a6);
-  --line: light-dark(#d5dcd3, #323b31); --field: #17331f; --on: #f1f5ec; --on-soft: #b4c6b2; --route: #ff5a26;
+  color-scheme: dark;
+  --paper: #0d130e; --field: #17301f; --ink: #f2f5ee; --soft: #b3c0b1; --line: rgb(255 255 255 / .14); --route: #ff5a26;
 }
 * { box-sizing: border-box; min-width: 0 }
 html { scroll-behavior: smooth }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; overflow-x: clip }
-.wrap { max-width: 77.5rem; margin: 0 auto; padding-inline: max(5vw, 16px) }
-a { color: inherit; text-underline-offset: .2em }
+.wrap { max-width: 80rem; margin: 0 auto; padding-inline: max(4.5vw, 18px) }
+a { color: inherit; text-underline-offset: .22em; text-decoration-color: var(--route) }
 a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--route); outline-offset: 3px }
 img, video { display: block; width: 100%; height: auto }
-h1, h2 { font-weight: 750; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; margin: 0 }
-h1 { font-size: clamp(2.25rem, 5.2vw, 3.6rem) } h2 { font-size: clamp(1.75rem, 3.6vw, 2.6rem) }
-h3 { font-size: 1.1rem; margin: 0 0 .25rem }
-p { margin: 0; max-width: 62ch; text-wrap: pretty }
+h1, h2 { font-weight: 780; letter-spacing: -.032em; line-height: 1.02; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem) } h2 { font-size: clamp(2rem, 4.4vw, 3.5rem) }
+h3 { font-size: 1.2rem; letter-spacing: -.01em; margin: 0 0 .3rem }
+p { margin: 0; max-width: 60ch; text-wrap: pretty }
+button { font: inherit; cursor: pointer }
 
-.top { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem }
+.top { display: flex; align-items: center; gap: 1.6rem; padding-block: 1rem }
 .top a { text-decoration: none; padding-block: .6rem } .top a:hover { text-decoration: underline }
-.top .name { font-weight: 700; margin-right: auto }
+.top .name { display: flex; align-items: center; gap: .7rem; font-weight: 720; margin-right: auto; letter-spacing: -.01em }
+.top img { width: 36px; height: 36px }
 
-.open { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem) }
-.open p { font-size: 1.15rem } .open .when { font-size: 1rem; color: var(--soft); margin-top: .75rem }
+/* The film fills the first screen; its map credits, at the bottom left, stay in sight. */
+.hero { position: relative }
+.hero .top { position: absolute; inset: 0 0 auto; z-index: 2 }
+.film { position: relative; height: min(56.25vw, 100svh - 9.5rem); min-height: 30rem; overflow: hidden }
+.film video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100% }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(168deg, rgb(9 16 11 / .86), rgb(9 16 11 / .5) 38%, rgb(9 16 11 / 0) 66%); pointer-events: none }
+.say { position: absolute; z-index: 1; inset: clamp(6rem, 12vh, 9rem) 0 auto }
+.say h1 { max-width: 13ch } .say p { font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 34rem; margin-top: 1.4rem }
+.say .when { display: inline-block; margin-top: 1.6rem; padding: .7rem 1.25rem; border-radius: 99px; background: var(--ink); color: #0d130e; font-size: 1rem; font-weight: 650 }
+.film button { position: absolute; z-index: 2; right: max(4.5vw, 18px); bottom: 1.4rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 22px; font-size: .95rem; background: rgb(12 24 16 / .72); color: #fff }
+.film button:hover { background: rgb(12 24 16 / .9) }
+.profile { background: var(--field) } .profile .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 3.5rem; align-items: center; padding-block: 1.4rem }
+.profile svg { display: block; width: 100%; height: 6.2rem; overflow: visible }
+.profile dl { display: flex; gap: .5rem 2.25rem; margin: 0; font-variant-numeric: tabular-nums }
+.profile dt { color: var(--soft); font-size: .95rem } .profile dd { margin: 0; font-size: 1.5rem; font-weight: 720; letter-spacing: -.015em; white-space: nowrap } .profile dd[data-now] { min-width: 4.6em }
 
-.flight { background: var(--field); color: var(--on) }
-.flight .film { position: relative; max-width: 120rem; margin: 0 auto }
-.flight button { position: absolute; right: 1rem; top: 1rem; min-width: 44px; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 22px; font: inherit; font-size: .95rem; background: rgb(12 24 16 / .72); color: #fff; cursor: pointer }
-.profile { padding-block: 1.75rem 2.25rem }
-.profile svg { display: block; width: 100%; height: clamp(90px, 13vw, 170px); overflow: visible }
-.profile dl { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin: 0 0 1rem; font-variant-numeric: tabular-nums }
-.profile dt { color: var(--on-soft); font-size: .95rem } .profile dd { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em }
-.profile dl div:first-child { margin-right: auto }
+section { padding-block: clamp(4rem, 9vw, 8.5rem) } section + section:not(.price, .skies) { padding-top: 0 }
+.head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.75rem, 3.5vw, 3rem) }
+.head p { color: var(--soft); font-size: 1.1rem }
 
-section { padding-block: clamp(3.5rem, 8vw, 7rem) }
-.head { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.5rem) }
-.head p { color: var(--soft) }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem } .steps p { color: var(--soft) } .steps .see { aspect-ratio: 16 / 10; margin-bottom: 1.1rem; overflow: hidden }
+.steps .raw { background: var(--field); color: #9fb8a4; margin: 0 0 1.1rem; padding: 1.1rem 1.2rem; font: .82rem/1.75 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre } .raw b { color: var(--route); font-weight: 600 }
+.steps .four { display: grid; grid-template-columns: 1fr 1fr; gap: 4px } .four img, .out img { width: 100%; height: 100%; object-fit: cover }
+.steps .out { display: grid; grid-template-columns: 1.72fr .62fr; gap: 4px }
 
-.skies .stack { display: grid } .skies .stack img { grid-area: 1 / 1; opacity: 0; transition: opacity .5s } .skies .stack img.on { opacity: 1 }
-.pick { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: .75rem }
-.pick button { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--soft); font: inherit; font-size: 1.1rem; min-height: 44px; padding: .4rem 0; cursor: pointer }
-.pick button:hover { color: var(--ink) } .pick button[aria-pressed=true] { color: var(--ink); font-weight: 650; border-color: var(--route) }
+.places { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px }
+.places figure { margin: 0; position: relative; grid-column: span 3; aspect-ratio: 16 / 10; overflow: hidden } .places figure:nth-child(1) { grid-column: span 6; aspect-ratio: 16 / 8 } .places figure:nth-child(n + 4) { grid-column: span 2; aspect-ratio: 4 / 3 }
+.places img { width: 100%; height: 100%; object-fit: cover; object-position: 0 100% }
+.places figcaption { position: absolute; inset: 0 0 auto; padding: 1.2rem max(1.4rem, 2vw) 4.5rem; background: linear-gradient(rgb(9 16 11 / .74), transparent); font-size: 1.05rem; color: #dfe7dc } .places b { display: block; color: #fff; font-size: 1.35rem; letter-spacing: -.015em; line-height: 1.25 }
 
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3rem; margin-top: 2rem } .three p { color: var(--soft) }
-.shapes { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 2rem clamp(2rem, 7vw, 7rem); align-items: center }
-.shapes h2 { margin-bottom: 1.25rem } .shapes p + p { margin-top: 1rem } .shapes p { color: var(--soft); font-size: 1.1rem }
+.skies { padding-block: 0 !important; position: relative } .skies .stack { display: grid; max-height: 92svh; overflow: hidden } .skies .stack img { grid-area: 1 / 1; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s } .skies .stack img.on { opacity: 1 }
+.skies .over { position: absolute; inset: 0 0 auto; padding-block: clamp(2rem, 5vw, 4.5rem) 7rem; background: linear-gradient(rgb(9 16 11 / .82), rgb(9 16 11 / .45) 55%, transparent) } .skies .head { margin: 0 } .skies .head p { color: #e3eae0 }
+.pick { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: 1.5rem; width: fit-content; padding: .3rem; border-radius: 30px; background: rgb(12 24 16 / .72) }
+.pick button { background: none; border: 0; border-radius: 24px; color: #e3eae0; min-height: 44px; padding: 0 1.2rem } .pick button:hover { color: #fff } .pick button[aria-pressed=true] { background: var(--ink); color: #0d130e; font-weight: 650 }
 
-.price { background: var(--field); color: var(--on) }
-.price .head p { color: var(--on-soft) }
-table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid rgb(255 255 255 / .16); vertical-align: top }
-thead th { font-size: 1.15rem } tbody th { font-weight: 400; color: var(--on-soft); width: 34% }
-.price table + p { margin-top: 1.5rem; color: var(--on-soft) }
+.data { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px } .data img { aspect-ratio: 16 / 9; object-fit: cover }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 3rem; margin-top: 2.25rem } .three p { color: var(--soft) }
+.shapes { display: grid; grid-template-columns: minmax(0, 23rem) 1fr; gap: 2rem clamp(2rem, 8vw, 8rem); align-items: center } .shapes h2 { margin-bottom: 1.5rem } .shapes p + p { margin-top: 1rem } .shapes p { color: var(--soft); font-size: 1.12rem }
 
-footer { padding-block: 2.5rem 3.5rem; font-size: .95rem; color: var(--soft) }
-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: 1rem; color: var(--ink) } footer nav a { padding-block: .6rem }
+.price { background: var(--field) }
+table { width: 100%; border-collapse: collapse } th, td { text-align: left; padding: .95rem 1.25rem .95rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+.price thead th { font-size: 1.5rem; letter-spacing: -.02em } .price tbody th { font-weight: 400; color: var(--soft); width: 30% } .price td:last-child { font-weight: 600 }
+.price table + p { margin-top: 1.75rem; color: var(--soft) }
 
-@media (max-width: 760px) {
-  .open, .head, .shapes, .three { grid-template-columns: minmax(0, 1fr) } .shapes .tall { max-width: 19rem }
-  .top { gap: 1rem } .profile dd { font-size: 1.2rem } .profile dl { gap: .5rem 1.5rem } .profile dl div:first-child { width: 100% }
-  th, td { padding-right: .6rem; font-size: .95rem }
+footer { padding-block: 3rem 4rem; font-size: .95rem; color: var(--soft) } footer p { max-width: 95ch }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.6rem; margin-bottom: 1.25rem; color: var(--ink) } footer nav a { padding-block: .6rem }
+
+/* Pages of text. */
+.text { max-width: 80rem; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 6vw, 6rem) } .text h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 1rem }
+.text > * { margin-left: auto; margin-right: auto; max-width: 44rem } .text > h1, .text > h1 + .soft { max-width: 44rem }
+.text h2 { font-size: 1.65rem; letter-spacing: -.02em; line-height: 1.2; margin-top: 3.25rem; margin-bottom: .9rem } .text h3 { margin-top: 2rem } .text p + p { margin-top: 1rem }
+.text ol, .text ul { padding-left: 1.3rem } .text li { margin-block: .5rem; padding-left: .3rem } .text li::marker { color: var(--route); font-weight: 700 } .text .soft { color: var(--soft); font-size: 1.1rem }
+.text .wide { max-width: 60rem; overflow-x: auto; margin-block: 2rem } .text table { min-width: 34rem; font-size: .97rem } .text th { color: var(--soft); font-weight: 500 } .text td:first-child { font-weight: 600; width: 34% }
+
+@media (max-width: 860px) {
+  .head, .shapes, .three, .steps { grid-template-columns: minmax(0, 1fr) } .shapes .tall { max-width: 20rem }
+  .top { gap: 1.1rem } .hero .top { position: static } .film { height: auto; min-height: 0; overflow: visible } .film::after { display: none }
+  .film video { height: auto; aspect-ratio: 16 / 9 } .say { position: static; padding-block: 1.5rem 2rem } .film { display: flex; flex-direction: column-reverse } .film button { bottom: .9rem }
+  .profile .wrap { grid-template-columns: minmax(0, 1fr) } .profile dl { flex-wrap: wrap } .profile dl div:first-child { width: 100% } .profile dd { font-size: 1.3rem }
+  .places figure, .places figure:nth-child(n) { grid-column: span 6; aspect-ratio: 16 / 10 } .places { gap: 4px } .data { grid-template-columns: 1fr 1fr }
+  .skies .over { position: static; padding-block: 4rem 1.5rem; background: none } .pick button { padding: 0 .95rem }
+  th, td { padding-right: .7rem; font-size: .95rem } .price thead th { font-size: 1.2rem }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .skies .stack img { transition: none } }
