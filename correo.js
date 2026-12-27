@@ -4,3 +4,5 @@ for (const a of document.querySelectorAll('a[data-buzon]')) {
   a.textContent = address
   a.href = 'mail' + 'to:' + address
 }
+// An old link may still carry the name of the file.
+if (/\.html$/.test(location.pathname) && location.hostname.endsWith('.es')) history.replaceState(null, '', location.pathname.replace(/\.html$/, '') + location.hash)

@@ -1,4 +1,7 @@
 {
+  // An old link may still carry the name of the file.
+  if (/\.html$/.test(location.pathname) && location.hostname.endsWith('.es')) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.hash)
+
   // The sky that is chosen.
   const skies = document.querySelectorAll('.stack img'), picks = document.querySelectorAll('.pick button')
   picks.forEach((b, n) => b.addEventListener('click', () => {
